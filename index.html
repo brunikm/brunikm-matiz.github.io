@@ -1,155 +1,1048 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Moja pierwsza strona – Git</title>
-<style>
-  :root {
-    --bg: #f6f8fa;
-    --card: #ffffff;
-    --text: #1f2328;
-    --muted: #656d76;
-    --accent: #f05133;
-    --code-bg: #0d1117;
-    --code-text: #e6edf3;
-    --border: #d0d7de;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0d1117;
-      --card: #161b22;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --code-bg: #010409;
-      --border: #30363d;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poradnik Git i GitHub dla Początkujących</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-elevated: #111827;
+      --card: #161f33;
+      --card-hover: #1c2740;
+      --border: #28354f;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f05032;
+      --accent-hover: #ff6b4a;
+      --blue: #38bdf8;
+      --green: #10b981;
+      --yellow: #f59e0b;
+      --purple: #a78bfa;
+      --code-bg: #060913;
     }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-  }
-  header {
-    background: linear-gradient(135deg, #f05133, #c0392b);
-    color: #fff;
-    text-align: center;
-    padding: 60px 20px;
-  }
-  header h1 { margin: 0 0 10px; font-size: 2.6rem; }
-  header p { margin: 0; font-size: 1.15rem; opacity: .92; }
-  main { max-width: 820px; margin: 0 auto; padding: 30px 20px 60px; }
-  section {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px 28px;
-    margin-bottom: 24px;
-  }
-  h2 { margin-top: 0; color: var(--accent); }
-  pre {
-    background: var(--code-bg);
-    color: var(--code-text);
-    padding: 16px;
-    border-radius: 8px;
-    overflow-x: auto;
-    font-size: .95rem;
-  }
-  code { font-family: "SFMono-Regular", Consolas, monospace; }
-  p code, li code, td code {
-    background: rgba(240,81,51,.12);
-    padding: 2px 6px;
-    border-radius: 4px;
-  }
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
-  th { color: var(--muted); font-weight: 600; }
-  button {
-    background: var(--accent);
-    color: #fff;
-    border: 0;
-    padding: 10px 20px;
-    border-radius: 8px;
-    font-size: 1rem;
-    cursor: pointer;
-  }
-  button:hover { opacity: .9; }
-  #fact { margin-top: 14px; font-style: italic; color: var(--muted); min-height: 1.6em; }
-  footer { text-align: center; color: var(--muted); padding: 20px; font-size: .9rem; }
-</style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Nawigacja */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 64px;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.5rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      background: var(--accent);
+      color: #fff;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-weight: 800;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    /* Sekcja powitalna (Hero) */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(240, 80, 50, 0.18), transparent 65%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #34d399;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      max-width: 660px;
+      margin: 0 auto 2rem;
+      color: var(--muted);
+      font-size: 1.12rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn {
+      padding: 0.78rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-size: 0.98rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--muted);
+    }
+
+    /* Terminal podgląd */
+    .terminal {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: left;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .terminal-bar {
+      background: var(--bg-elevated);
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot.red { background: #ef4444; }
+    .dot.yellow { background: #f59e0b; }
+    .dot.green { background: #10b981; }
+
+    .terminal-title {
+      margin-left: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: monospace;
+    }
+
+    .terminal-body {
+      padding: 1.25rem 1.5rem;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 0.9rem;
+      line-height: 1.75;
+      overflow-x: auto;
+    }
+
+    .prompt { color: var(--green); }
+    .comment { color: #64748b; }
+    .out { color: var(--muted); }
+
+    /* Sekcje poradnika */
+    section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-tag {
+      color: var(--blue);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    h2 {
+      font-size: 1.9rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 2.2rem;
+      font-size: 1.03rem;
+    }
+
+    /* Siatki */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card ul {
+      padding-left: 1.2rem;
+    }
+
+    .card li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Ramki informacyjne (Callouts) */
+    .callout {
+      margin-top: 1.5rem;
+      padding: 1.1rem 1.35rem;
+      border-radius: 0 10px 10px 0;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 4px solid var(--blue);
+      font-size: 0.95rem;
+    }
+
+    .callout.warn {
+      background: rgba(245, 158, 11, 0.08);
+      border-left-color: var(--yellow);
+    }
+
+    .callout strong {
+      color: var(--text);
+    }
+
+    /* Bloki komend z kopiowaniem */
+    .cmd-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .cmd-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.35rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .cmd-info {
+      max-width: 540px;
+    }
+
+    .cmd-info h4 {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+      color: var(--text);
+    }
+
+    .cmd-info p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .cmd-box {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      max-width: 100%;
+    }
+
+    code {
+      font-family: "Cascadia Code", Consolas, monospace;
+      color: var(--blue);
+      font-size: 0.88rem;
+    }
+
+    p code, li code, summary code {
+      background: rgba(56, 189, 248, 0.12);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+    }
+
+    .copy-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    /* 4 strefy przepływu kodu */
+    .zone-card {
+      position: relative;
+      border-top: 3px solid var(--blue);
+    }
+
+    .zone-card.z1 { border-top-color: var(--muted); }
+    .zone-card.z2 { border-top-color: var(--yellow); }
+    .zone-card.z3 { border-top-color: var(--green); }
+    .zone-card.z4 { border-top-color: var(--purple); }
+
+    .zone-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: var(--code-bg);
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    /* Diagram gałęzi */
+    .branch-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .diagram-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    /* FAQ Akordeon */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.35rem;
+    }
+
+    details[open] {
+      border-color: var(--blue);
+    }
+
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      color: var(--blue);
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      margin-top: 0.85rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.85rem;
+    }
+
+    /* Dziennik zmian (Changelog) */
+    .release-tag {
+      display: inline-block;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .release-tag.old {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    /* Zasoby */
+    .resource-link {
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, border-color 0.2s;
+      display: block;
+    }
+
+    .resource-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+    }
+
+    .resource-domain {
+      color: var(--blue);
+      font-size: 0.85rem;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    /* Stopka */
+    footer {
+      padding: 2.5rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .cmd-item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .cmd-box {
+        justify-content: space-between;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<header>
-  <h1>🌿 Git – krótki przewodnik</h1>
-  <p>Moja pierwsza strona na GitHubie!</p>
-</header>
-
-<main>
-  <section>
-    <h2>Czym jest Git?</h2>
-    <p>
-      Git to rozproszony system kontroli wersji stworzony w 2005 roku przez Linusa Torvaldsa.
-      Pozwala śledzić zmiany w plikach, wracać do wcześniejszych wersji i pracować w zespole
-      bez nadpisywania swoich zmian nawzajem.
-    </p>
-    <p><strong>Git</strong> to program na Twoim komputerze, a <strong>GitHub</strong> to serwis, który przechowuje repozytoria w internecie.</p>
-  </section>
-
-  <section>
-    <h2>Pierwsze kroki</h2>
-    <pre><code>git config --global user.name "Twoje Imię"
-git config --global user.email "ty@example.com"
-
-git init                  # nowe repozytorium
-git add .                 # dodaj zmiany
-git commit -m "Pierwszy commit"
-git branch -M main
-git remote add origin https://github.com/user/repo.git
-git push -u origin main</code></pre>
-  </section>
-
-  <section>
-    <h2>Najczęstsze komendy</h2>
-    <div class="table-wrap">
-      <table>
-        <tr><th>Komenda</th><th>Co robi</th></tr>
-        <tr><td><code>git status</code></td><td>Pokazuje stan plików</td></tr>
-        <tr><td><code>git add</code></td><td>Dodaje pliki do poczekalni (staging)</td></tr>
-        <tr><td><code>git commit</code></td><td>Zapisuje migawkę zmian</td></tr>
-        <tr><td><code>git log</code></td><td>Historia commitów</td></tr>
-        <tr><td><code>git branch</code></td><td>Zarządzanie gałęziami</td></tr>
-        <tr><td><code>git pull</code></td><td>Pobiera i scala zmiany ze zdalnego repo</td></tr>
-        <tr><td><code>git push</code></td><td>Wysyła commity na serwer</td></tr>
-      </table>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-icon">git</span>
+        <span>Poradnik Git</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#podstawy">Git vs GitHub</a>
+        <a href="#konfiguracja">Konfiguracja</a>
+        <a href="#strefy">Jak to działa</a>
+        <a href="#pierwszy-projekt">Krok po kroku</a>
+        <a href="#galezie">Gałęzie</a>
+        <a href="#ratunek">Cofanie zmian</a>
+        <a href="#faq">FAQ</a>
+        <a href="#wersje">Wersje</a>
+      </nav>
     </div>
-  </section>
+  </header>
 
-  <section>
-    <h2>Ciekawostka 🎲</h2>
-    <button id="btn">Losuj ciekawostkę</button>
-    <div id="fact"></div>
-  </section>
-</main>
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Wydanie v0.2 · Kompletny przewodnik dla początkujących</span>
+        <h1>Naucz się <span>Git i GitHub</span><br>od pierwszego <code>git init</code></h1>
+        <p>
+          Praktyczny poradnik krok po kroku: dowiedz się, jak działa kontrola wersji, jak nie zgubić swoich zmian, jak pracować na gałęziach i jak opublikować projekt w sieci.
+        </p>
+        <div class="hero-actions">
+          <a href="#konfiguracja" class="btn btn-primary">Zacznij naukę</a>
+          <a href="#pierwszy-projekt" class="btn btn-secondary">Zobacz komendy</a>
+        </div>
 
-<footer>Zrobione z ❤️ i odrobiną Gita · <span id="year"></span></footer>
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="terminal-title">Git Bash — ~/Projekty/moja-strona (main)</span>
+          </div>
+          <div class="terminal-body">
+            <div><span class="comment"># Zapisz aktualny stan projektu w historii</span></div>
+            <div><span class="prompt">$</span> git add index.html</div>
+            <div><span class="prompt">$</span> git commit -m "Dodanie strony głównej poradnika"</div>
+            <div class="out">[main 4a8f12c] Dodanie strony głównej poradnika (1 file changed)</div>
+            <div><span class="comment"># Wyślij lokalne commity na swoje konto GitHub</span></div>
+            <div><span class="prompt">$</span> git push -u origin main</div>
+            <div class="out">Branch 'main' set up to track 'origin/main'.</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<script>
-  const facts = [
-    "Git został napisany w kilka tygodni, bo Linux potrzebował nowego systemu kontroli wersji.",
-    "Nazwa „git” w brytyjskim slangu oznacza upartego gbura – Linus żartował, że nazwał projekt po sobie.",
-    "Każdy commit ma unikalny skrót SHA-1, np. a1b2c3d.",
-    "Domyślna gałąź w nowych repozytoriach to dziś najczęściej „main”, dawniej „master”.",
-    "Git działa lokalnie – większość komend nie potrzebuje internetu."
-  ];
-  document.getElementById("btn").addEventListener("click", () => {
-    document.getElementById("fact").textContent = facts[Math.floor(Math.random() * facts.length)];
-  });
-  document.getElementById("year").textContent = new Date().getFullYear();
-</script>
+    <!-- Rozdział 1: Podstawy -->
+    <section id="podstawy">
+      <div class="container">
+        <span class="chapter-tag">Rozdział 1</span>
+        <h2>Czym jest Git, a czym GitHub?</h2>
+        <p class="section-lead">
+          To dwa różne narzędzia, które świetnie ze sobą współpracują. Możesz używać samego Gita bez zakładania konta w internecie, ale razem dają pełną wygodę pracy.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>💻 Git (na Twoim komputerze)</h3>
+            <ul>
+              <li>Program instalowany lokalnie w systemie (np. Windows, Linux, macOS).</li>
+              <li>Śledzi zmiany w plikach wewnątrz wybranego folderu (repozytorium).</li>
+              <li>Działa w 100% <strong>offline</strong> — cała historia siedzi w ukrytym folderze <code>.git</code>.</li>
+              <li>Pozwala cofnąć się do dowolnego zapisanego punktu w czasie.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>☁️ GitHub (serwis w chmurze)</h3>
+            <ul>
+              <li>Strona internetowa przechowująca kopie Twoich repozytoriów Gita.</li>
+              <li>Umożliwia dostęp do projektu z innego komputera i tworzenie kopii zapasowej.</li>
+              <li>Ułatwia pracę zespołową (<em>Pull Requesty</em>, zgłaszanie błędów <em>Issues</em>).</li>
+              <li>Oferuje darmowy hosting stron (<strong>GitHub Pages</strong>) i automatyzację (<strong>Actions</strong>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Najprostsza analogia:</strong> <strong>Git</strong> to mechanizm „zapisu gry” (save) na Twoim dysku, a <strong>GitHub</strong> to chmura, do której wysyłasz swoje zapisy, żeby nie zginęły po awarii komputera i żeby inni mogli je zobaczyć.
+        </div>
+      </div>
+    </section>
+
+    <!-- Rozdział 2: Konfiguracja -->
+    <section id="konfiguracja">
+      <div class="container">
+        <span class="chapter-tag">Rozdział 2</span>
+        <h2>Jednorazowa konfiguracja po instalacji</h2>
+        <p class="section-lead">
+          Zanim wykonasz pierwszy zapis (commit), musisz przedstawić się Gitowi. Każda zmiana w historii jest podpisywana Twoim imieniem i adresem e-mail.
+        </p>
+
+        <div class="cmd-list">
+          <div class="cmd-item">
+            <div class="cmd-info">
+              <h4>1. Ustaw swoją nazwę autora</h4>
+              <p>Będzie widoczna przy każdym Twoim commicie w historii projektu.</p>
+            </div>
+            <div class="cmd-box">
+              <code>git config --global user.name "Twoje Imię"</code>
+              <button class="copy-btn" data-cmd='git config --global user.name "Twoje Imię"'>Kopiuj</button>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <div class="cmd-info">
+              <h4>2. Ustaw adres e-mail powiązany z GitHubem</h4>
+              <p>Wpisz dokładnie ten sam adres, którego używasz na koncie GitHub.</p>
+            </div>
+            <div class="cmd-box">
+              <code>git config --global user.email "twoj@email.pl"</code>
+              <button class="copy-btn" data-cmd='git config --global user.email "twoj@email.pl"'>Kopiuj</button>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <div class="cmd-info">
+              <h4>3. Ustaw domyślną nazwę głównej gałęzi na main</h4>
+              <p>Zapewnia pełną zgodność z nowym standardem stosowanym przez GitHuba.</p>
+            </div>
+            <div class="cmd-box">
+              <code>git config --global init.defaultBranch main</code>
+              <button class="copy-btn" data-cmd="git config --global init.defaultBranch main">Kopiuj</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <strong>Ważna wskazówka:</strong> GitHub rozpoznaje autora commita wyłącznie po adresie e-mail. Jeśli wpiszesz tam przypadkowy adres, który należy do innego użytkownika GitHuba, jego awatar wyświetli się przy Twoich plikach!
+        </div>
+      </div>
+    </section>
+
+    <!-- Rozdział 3: Jak działa Git (4 strefy) -->
+    <section id="strefy">
+      <div class="container">
+        <span class="chapter-tag">Rozdział 3</span>
+        <h2>Jak Git widzi Twoje pliki? (4 strefy)</h2>
+        <p class="section-lead">
+          Zrozumienie tej drogi sprawi, że Git przestanie być zagadką. Twój kod przechodzi kolejno przez cztery miejsca:
+        </p>
+
+        <div class="grid-4">
+          <div class="card zone-card z1">
+            <span class="zone-badge">Strefa 1</span>
+            <h3>Katalog roboczy</h3>
+            <p>Zwykły folder na dysku, w którym tworzysz i edytujesz pliki (np. <code>index.html</code>). Git widzi zmiany, ale jeszcze ich nie zapisał.</p>
+          </div>
+
+          <div class="card zone-card z2">
+            <span class="zone-badge">Strefa 2 · git add</span>
+            <h3>Poczekalnia</h3>
+            <p><em>Staging area</em> — miejsce, do którego wrzucasz wybrane pliki gotowe do zapisu. Pozwala zapisać tylko część zmian z folderu.</p>
+          </div>
+
+          <div class="card zone-card z3">
+            <span class="zone-badge">Strefa 3 · git commit</span>
+            <h3>Lokalne repo</h3>
+            <p>Trwała historia projektu na Twoim komputerze. Każdy commit to pełna migawka plików z unikalnym kodem (hash).</p>
+          </div>
+
+          <div class="card zone-card z4">
+            <span class="zone-badge">Strefa 4 · git push</span>
+            <h3>Zdalne repo</h3>
+            <p>Serwer zewnętrzny (GitHub). Wysyłasz tam zatwierdzone lokalnie commity lub pobierasz zmiany innych (<code>git pull</code>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rozdział 4: Twój pierwszy projekt krok po kroku -->
+    <section id="pierwszy-projekt">
+      <div class="container">
+        <span class="chapter-tag">Rozdział 4</span>
+        <h2>Twój pierwszy projekt krok po kroku</h2>
+        <p class="section-lead">
+          Otwórz terminal <strong>Git Bash</strong> w folderze swojego projektu (najlepiej poza folderem OneDrive) i wykonuj poniższe polecenia po kolei:
+        </p>
+
+        <div class="cmd-list">
+          <div class="cmd-item">
+            <div class="cmd-info">
+              <h4>Krok 1: Uruchom Gita w folderze</h4>
+              <p>Tworzy ukryty podfolder <code>.git</code>, w którym będzie zapisywana historia.</p>
+            </div>
+            <div class="cmd-box">
+              <code>git init</code>
+              <button class="copy-btn" data-cmd="git init">Kopiuj</button>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <div class="cmd-info">
+              <h4>Krok 2: Sprawdź status plików</h4>
+              <p>Najczęściej używana komenda. Czerwone nazwy to pliki nieśledzone, zielone czekają na commit.</p>
+            </div>
+            <div class="cmd-box">
+              <code>git status</code>
+              <button class="copy-btn" data-cmd="git status">Kopiuj</button>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <div class="cmd-info">
+              <h4>Krok 3: Dodaj pliki do poczekalni</h4>
+              <p>Kropka oznacza wszystkie nowe i zmodyfikowane pliki w bieżącym folderze.</p>
+            </div>
+            <div class="cmd-box">
+              <code>git add .</code>
+              <button class="copy-btn" data-cmd="git add .">Kopiuj</button>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <div class="cmd-info">
+              <h4>Krok 4: Zapisz wersję (Commit)</h4>
+              <p>Zawsze pisz krótki, konkretny opis informujący, co zostało zrobione.</p>
+            </div>
+            <div class="cmd-box">
+              <code>git commit -m "Dodanie struktury strony"</code>
+              <button class="copy-btn" data-cmd='git commit -m "Dodanie struktury strony"'>Kopiuj</button>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <div class="cmd-info">
+              <h4>Krok 5: Podłącz repozytorium z GitHuba</h4>
+              <p>Alias <code>origin</code> zapamiętuje długi adres URL Twojego projektu w chmurze.</p>
+            </div>
+            <div class="cmd-box">
+              <code>git remote add origin https://github.com/nick/projekt.git</code>
+              <button class="copy-btn" data-cmd="git remote add origin https://github.com/nick/projekt.git">Kopiuj</button>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <div class="cmd-info">
+              <h4>Krok 6: Wyślij kod na serwer</h4>
+              <p>Przy kolejnych wysyłkach wystarczy wpisać samo <code>git push</code>.</p>
+            </div>
+            <div class="cmd-box">
+              <code>git push -u origin main</code>
+              <button class="copy-btn" data-cmd="git push -u origin main">Kopiuj</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rozdział 5: Gałęzie (Branches) -->
+    <section id="galezie">
+      <div class="container">
+        <span class="chapter-tag">Rozdział 5</span>
+        <h2>Praca na gałęziach (Branches)</h2>
+        <p class="section-lead">
+          Gałęzie pozwalają rozwijać nowe elementy strony w izolacji. Gdy coś nie wyjdzie, główna wersja projektu w gałęzi <code>main</code> pozostaje nietknięta.
+        </p>
+
+        <div class="branch-layout">
+          <div class="cmd-list">
+            <div class="cmd-item">
+              <div class="cmd-info">
+                <h4>Utwórz i przełącz się na nową gałąź</h4>
+                <p>Tworzysz bezpieczną kopię roboczą od aktualnego commita.</p>
+              </div>
+              <div class="cmd-box">
+                <code>git switch -c nowy-wyglad</code>
+                <button class="copy-btn" data-cmd="git switch -c nowy-wyglad">Kopiuj</button>
+              </div>
+            </div>
+
+            <div class="cmd-item">
+              <div class="cmd-info">
+                <h4>Wróć na główną gałąź</h4>
+                <p>Przełącza pliki w folderze z powrotem na wersję z gałęzi <code>main</code>.</p>
+              </div>
+              <div class="cmd-box">
+                <code>git switch main</code>
+                <button class="copy-btn" data-cmd="git switch main">Kopiuj</button>
+              </div>
+            </div>
+
+            <div class="cmd-item">
+              <div class="cmd-info">
+                <h4>Połącz zmiany (Merge)</h4>
+                <p>Będąc na <code>main</code>, wciągasz gotowe poprawki z nowej gałęzi.</p>
+              </div>
+              <div class="cmd-box">
+                <code>git merge nowy-wyglad</code>
+                <button class="copy-btn" data-cmd="git merge nowy-wyglad">Kopiuj</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="diagram-box">
+            <svg width="280" height="255" viewBox="0 0 280 255" xmlns="http://www.w3.org/2000/svg">
+              <line x1="140" y1="75" x2="140" y2="42" stroke="#64748b" stroke-width="2.5"/>
+              <line x1="140" y1="135" x2="140" y2="102" stroke="#64748b" stroke-width="2.5"/>
+              <path d="M 65 195 Q 65 155 126 148" fill="none" stroke="#a78bfa" stroke-width="2.5"/>
+              <path d="M 215 195 Q 215 155 154 148" fill="none" stroke="#10b981" stroke-width="2.5"/>
+
+              <circle cx="140" cy="28" r="16" fill="#38bdf8"/>
+              <text x="140" y="33" text-anchor="middle" fill="#0b1120" font-weight="bold" font-size="12">C0</text>
+
+              <circle cx="140" cy="88" r="16" fill="#38bdf8"/>
+              <text x="140" y="93" text-anchor="middle" fill="#0b1120" font-weight="bold" font-size="12">C1</text>
+
+              <circle cx="140" cy="148" r="16" fill="#38bdf8"/>
+              <text x="140" y="153" text-anchor="middle" fill="#0b1120" font-weight="bold" font-size="12">C2</text>
+
+              <circle cx="65" cy="210" r="16" fill="#a78bfa"/>
+              <text x="65" y="215" text-anchor="middle" fill="#0b1120" font-weight="bold" font-size="12">C3</text>
+              <rect x="18" y="232" width="94" height="20" rx="4" fill="#6d28d9"/>
+              <text x="65" y="246" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">nowy-wyglad</text>
+
+              <circle cx="215" cy="210" r="16" fill="#10b981"/>
+              <text x="215" y="215" text-anchor="middle" fill="#0b1120" font-weight="bold" font-size="12">C4</text>
+              <rect x="188" y="232" width="54" height="20" rx="4" fill="#059669"/>
+              <text x="215" y="246" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">main*</text>
+            </svg>
+            <p style="color: var(--muted); font-size: 0.85rem; margin-top: 0.5rem;">
+              Od commita <strong>C2</strong> historia rozdziela się na dwie niezależne linie rozwoju.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rozdział 6: Ratunek w kryzysie -->
+    <section id="ratunek">
+      <div class="container">
+        <span class="chapter-tag">Rozdział 6</span>
+        <h2>Ratunek w kryzysie: jak cofać zmiany?</h2>
+        <p class="section-lead">
+          Każdy popełnia błędy. Oto zestaw bezpiecznych komend, które pozwolą Ci podejrzeć historię i odkręcić pomyłki:
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>🔍 Podgląd historii i różnic</h3>
+            <ul>
+              <li><code>git log --oneline</code> — pokazuje listę wszystkich commitów wraz z ich kodami (hash).</li>
+              <li><code>git diff</code> — wyświetla linijka po linijce, co zmieniłeś w plikach od ostatniego zapisu.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>↩️ Cofanie zmian w pliku</h3>
+            <ul>
+              <li><code>git restore index.html</code> — odrzuca niezapisane zmiany w pliku i przywraca go do stanu z ostatniego commita.</li>
+              <li><code>git restore --staged index.html</code> — wycofuje plik z poczekalni (cofa <code>git add</code>) bez usuwania Twojej pracy.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>✏️ Poprawka ostatniego commita</h3>
+            <ul>
+              <li><code>git commit --amend -m "Nowy opis"</code> — pozwala zmienić opis lub dorzucić zapomniany plik do ostatniego commita zamiast tworzyć nowy.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>⏪ Bezpieczne odwrócenie commita</h3>
+            <ul>
+              <li><code>git revert KOD_COMMITA</code> — tworzy nowy commit, który robi dokładną odwrotność wskazanego zapisu (bezpieczne także po wysłaniu na GitHuba).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rozdział 7: FAQ -->
+    <section id="faq">
+      <div class="container">
+        <span class="chapter-tag">Rozdział 7</span>
+        <h2>Najczęstsze pytania początkujących (FAQ)</h2>
+        <p class="section-lead">Kliknij pytanie, aby rozwinąć odpowiedź:</p>
+
+        <div class="faq-list">
+          <details>
+            <summary>Edytowałem plik, który był już w repozytorium. Czy muszę znowu wpisać <code>git add</code>?</summary>
+            <p>
+              <strong>Tak.</strong> Komenda <code>git add</code> nie służy tylko do jednorazowego dodania nowego pliku, lecz wrzuca jego aktualną wersję do poczekalni przed każdym commitem. Możesz jednak użyć skrótu <code>git commit -am "Opis"</code>, który automatycznie dodaje zmiany ze wszystkich śledzonych już plików i od razu tworzy commit.
+            </p>
+          </details>
+
+          <details>
+            <summary>Co właściwie oznacza słowo <code>origin</code> w komendzie <code>git push -u origin main</code>?</summary>
+            <p>
+              <code>origin</code> to tylko umowny skrót (alias) dla długiego adresu URL Twojego repozytorium na GitHubie. Zamiast za każdym razem wklejać <code>https://github.com/...</code>, posługujesz się krótką nazwą.
+            </p>
+          </details>
+
+          <details>
+            <summary>Dlaczego GitHub pokazuje tylko pierwszą stronę mojego pliku PDF?</summary>
+            <p>
+              Plik został wysłany w całości, ale wbudowany podgląd na stronie GitHuba ma ograniczenia pamięci dla dużych lub złożonych dokumentów. Kliknij przycisk <strong>Raw</strong> nad podglądem pliku, aby otworzyć pełny PDF bezpośrednio w czytniku przeglądarki.
+            </p>
+          </details>
+
+          <details>
+            <summary>Co to jest plik <code>.gitignore</code>?</summary>
+            <p>
+              To zwykły plik tekstowy w głównym folderze projektu, w którym wpisujesz nazwy plików lub folderów (np. <code>*.tmp</code>, <code>notatki/</code>), które Git ma całkowicie ignorować i nigdy nie dodawać do repozytorium.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rozdział 8: Dziennik zmian (Changelog) -->
+    <section id="wersje">
+      <div class="container">
+        <span class="chapter-tag">Rozdział 8</span>
+        <h2>Dziennik zmian strony (Releases)</h2>
+        <p class="section-lead">
+          Ta strona jest wdrażana automatycznie przez <strong>GitHub Actions</strong> wyłącznie w momencie opublikowania nowego wydania (Release).
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3><span class="release-tag">v0.2</span> Aktualne wydanie</h3>
+            <ul>
+              <li>Dodano widoczny znacznik wersji w nagłówku i stopce strony.</li>
+              <li>Utworzono sekcję z dziennikiem zmian (Changelog) do testowania automatycznego wdrożenia.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3><span class="release-tag old">v0.1</span> Pierwsza publikacja</h3>
+            <ul>
+              <li>Opublikowano kompletny poradnik Git i GitHub dla początkujących.</li>
+              <li>Skonfigurowano workflow <code>pages.yml</code> wyzwalany przy publikacji wydania.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dodatkowe materiały -->
+    <section style="border-bottom: none;">
+      <div class="container">
+        <span class="chapter-tag">Co dalej?</span>
+        <h2>Gdzie ćwiczyć w praktyce?</h2>
+        <p class="section-lead">Sprawdzone, darmowe strony do utrwalenia wiedzy po lekcji:</p>
+
+        <div class="grid-3">
+          <a href="https://learngitbranching.js.org" target="_blank" rel="noopener" class="card resource-link">
+            <h3>Learn Git Branching</h3>
+            <span class="resource-domain">learngitbranching.js.org</span>
+            <p>Interaktywna gra w przeglądarce wizualizująca commity, gałęzie i łączenie zmian.</p>
+          </a>
+
+          <a href="https://git-scm.com/book/pl/v2" target="_blank" rel="noopener" class="card resource-link">
+            <h3>Pro Git (po polsku)</h3>
+            <span class="resource-domain">git-scm.com/book</span>
+            <p>Oficjalna, darmowa książka o Gicie napisana przystępnym językiem od podstaw po zaawansowane triki.</p>
+          </a>
+
+          <a href="https://skills.github.com" target="_blank" rel="noopener" class="card resource-link">
+            <h3>GitHub Skills</h3>
+            <span class="resource-domain">skills.github.com</span>
+            <p>Praktyczne kursy prowadzone bezpośrednio na Twoim koncie GitHub przez automatycznego bota.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Poradnik Git i GitHub dla początkujących (<strong>v0.2</strong>) • Opublikowano automatycznie przez GitHub Actions</p>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        const command = button.getAttribute('data-cmd');
+        navigator.clipboard.writeText(command).then(() => {
+          const originalText = button.textContent;
+          button.textContent = 'Skopiowano!';
+          button.style.borderColor = '#10b981';
+          button.style.color = '#10b981';
+          setTimeout(() => {
+            button.textContent = originalText;
+            button.style.borderColor = '';
+            button.style.color = '';
+          }, 1500);
+        });
+      });
+    });
+  </script>
 </body>
 </html>
